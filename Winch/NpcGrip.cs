@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DooDesch.Compat;
 using Il2CppFishNet;
 using Il2CppScheduleOne.NPCs;   // NPC, NPCMovement
 using Yoink.Config;
@@ -187,12 +188,13 @@ namespace Yoink.Winch
             {
                 NPCMovement move = null;
                 try { move = kv.Value != null && kv.Value.Avatar != null ? kv.Value.Movement : null; }
-                catch { }
+                catch (Exception e) { Core.Log.Warning("[Grip] could not read a held NPC's movement: " + e.Message); }
 
                 if (move == null) { (dead ??= new List<int>()).Add(kv.Key); continue; }
 
-                try { move.ragdollStaticTime = 0f; }
-                catch { }
+                // 0.4.7 timer field; absent on 0.4.8, where NpcRecoveryPatch holds the NPC down instead. Set logs once
+                // when the field does not exist.
+                if (!GameCompat.Is048) GameCompat.Set(move, 0f, "ragdollStaticTime");
             }
 
             if (dead == null) return;
@@ -267,14 +269,34 @@ namespace Yoink.Winch
             catch { return null; }
         }
 
+        /// <summary>True when <paramref name="movement"/> belongs to an NPC the winch currently holds.</summary>
+        internal static bool IsHeldMovement(NPCMovement movement)
+        {
+            if (movement == null || _held.Count == 0) return false;
+            int id = movement.GetInstanceID();
+            foreach (KeyValuePair<int, NPC> kv in _held)
+            {
+                try
+                {
+                    if (kv.Value != null && kv.Value.Movement != null && kv.Value.Movement.GetInstanceID() == id) return true;
+                }
+                catch (Exception e) { Core.Log.Warning("[Grip] could not compare a held NPC's movement: " + e.Message); }
+            }
+            return false;
+        }
+
         internal static string SafeName(NPC npc)
         {
             try
             {
-                string n = npc.FullName;
+                string n = GameCompat.NpcFullName(npc);
                 return string.IsNullOrEmpty(n) ? npc.gameObject.name : n;
             }
-            catch { return "someone"; }
+            catch (Exception e)
+            {
+                Core.Log.Warning("[Grip] could not read an NPC name: " + e.Message);
+                return "someone";
+            }
         }
     }
 }
