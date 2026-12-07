@@ -1,4 +1,5 @@
 using System;
+using DooDesch.Localization;
 using System.Globalization;
 using Il2CppScheduleOne;                        // GameInput
 using Il2CppScheduleOne.ItemFramework;          // ItemInstance
@@ -66,8 +67,8 @@ namespace Yoink.Item
                     .Build();
 
                 S1API.Items.Storable.ItemCreator.CreateBuilder()
-                    .WithBasicInfo(Id, "Winch",
-                        "Hooks whatever you aim at and drags it out. Right click and hold to reel.",
+                    .WithBasicInfo(Id, L10n.T("Winch"),
+                        L10n.T("Hooks whatever you aim at and drags it out. Right click and hold to reel."),
                         S1API.Items.ItemCategory.Tools)
                     .WithStackLimit(1)
                     .WithPricing(Config.Preferences.ShopPrice, 0.4f)

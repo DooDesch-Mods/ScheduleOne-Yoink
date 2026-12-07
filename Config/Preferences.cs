@@ -1,3 +1,4 @@
+using DooDesch.Localization;
 using System.Globalization;
 using MelonLoader;
 
@@ -127,26 +128,26 @@ namespace Yoink.Config
         {
             _cat = MelonPreferences.CreateCategory("Yoink", "Yoink");
 
-            _pullNewtons = _cat.CreateEntry("PullNewtons", 40000f, "Pull force (N)",
-                "Nominal winch pull, about a four-tonne recovery winch. Real mass applies, so a loaded vehicle still moves slower than a bin.");
-            _maxSpeed = _cat.CreateEntry("MaxSpeed", 1.5f, "Maximum winch speed (m/s)",
-                "How fast the winch reels the load in along the rope. Other motion (falling, being pushed out of a wall) is not capped.");
-            _hookRange = _cat.CreateEntry("HookRange", 15f, "Hook range (m)",
-                "How far the hook can be fired in line of sight.");
-            _breakDistance = _cat.CreateEntry("BreakDistance", 25f, "Rope break distance (m)",
-                "The rope snaps beyond this distance between hook and winch.");
-            _stopDistance = _cat.CreateEntry("StopDistance", 2.5f, "Stop distance (m)",
-                "Reeling stops once the hooked point gets this close to the anchor.");
-            _ropeSegments = _cat.CreateEntry("RopeSegments", 20, "Rope segments",
-                "Points in the rope simulation. More is smoother and slightly more expensive.");
-            _shopPrice = _cat.CreateEntry("ShopPrice", 80f, "Shop price ($)",
-                "What the winch costs in the shop. Read once when the item is registered, so a change applies on the next load.");
-            _ropeCollision = _cat.CreateEntry("RopeCollision", true, "Rope collides with the world",
-                "Rope slack rests on the ground instead of hanging through it. Costs a couple of short raycasts per frame while a hook is attached.");
-            _hookPeople = _cat.CreateEntry("HookPeople", true, "Hook can bite people",
-                "The hook takes NPCs off their feet and drags them. They get back up on their own once you let go, the same way they do after a car clips them.");
-            _knockdown = _cat.CreateEntry("Knockdown", 60f, "Knockdown impulse (Ns)",
-                "How hard a hooked person is knocked over. Uses the game's own ragdoll force, where a car hit is its speed in km/h times four.");
+            _pullNewtons = _cat.CreateEntry("PullNewtons", 40000f, L10n.T("Pull force (N)"),
+                L10n.T("Nominal winch pull, about a four-tonne recovery winch. Real mass applies, so a loaded vehicle still moves slower than a bin."));
+            _maxSpeed = _cat.CreateEntry("MaxSpeed", 1.5f, L10n.T("Maximum winch speed (m/s)"),
+                L10n.T("How fast the winch reels the load in along the rope. Other motion (falling, being pushed out of a wall) is not capped."));
+            _hookRange = _cat.CreateEntry("HookRange", 15f, L10n.T("Hook range (m)"),
+                L10n.T("How far the hook can be fired in line of sight."));
+            _breakDistance = _cat.CreateEntry("BreakDistance", 25f, L10n.T("Rope break distance (m)"),
+                L10n.T("The rope snaps beyond this distance between hook and winch."));
+            _stopDistance = _cat.CreateEntry("StopDistance", 2.5f, L10n.T("Stop distance (m)"),
+                L10n.T("Reeling stops once the hooked point gets this close to the anchor."));
+            _ropeSegments = _cat.CreateEntry("RopeSegments", 20, L10n.T("Rope segments"),
+                L10n.T("Points in the rope simulation. More is smoother and slightly more expensive."));
+            _shopPrice = _cat.CreateEntry("ShopPrice", 80f, L10n.T("Shop price ($)"),
+                L10n.T("What the winch costs in the shop. Read once when the item is registered, so a change applies on the next load."));
+            _ropeCollision = _cat.CreateEntry("RopeCollision", true, L10n.T("Rope collides with the world"),
+                L10n.T("Rope slack rests on the ground instead of hanging through it. Costs a couple of short raycasts per frame while a hook is attached."));
+            _hookPeople = _cat.CreateEntry("HookPeople", true, L10n.T("Hook can bite people"),
+                L10n.T("The hook takes NPCs off their feet and drags them. They get back up on their own once you let go, the same way they do after a car clips them."));
+            _knockdown = _cat.CreateEntry("Knockdown", 60f, L10n.T("Knockdown impulse (Ns)"),
+                L10n.T("How hard a hooked person is knocked over. Uses the game's own ragdoll force, where a car hit is its speed in km/h times four."));
         }
 
         /// <summary>One-line dump of the live tuning values, for <c>yoinkinfo</c>.</summary>
