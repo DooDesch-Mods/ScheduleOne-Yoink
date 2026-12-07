@@ -56,6 +56,9 @@
          beta test, deliberately. -->
   </PropertyGroup>
 
+  <!-- DooDesch.Localization.L10n as linked source plus embedded Localization/*.json; after the Workspace Remove above. -->
+  <Import Project="$(WorkspaceLibPath)/../build/L10n.props" Condition="Exists('$(WorkspaceLibPath)/../build/L10n.props')" />
+
   <!-- Backend selection derived from the active TargetFramework -->
   <PropertyGroup Condition="'$(TargetFramework)' == 'net6.0'">
     <Backend>il2cpp</Backend>
