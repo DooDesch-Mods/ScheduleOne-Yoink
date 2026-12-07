@@ -2,6 +2,13 @@
 
 All notable changes to Yoink are documented here. Format based on [Keep a Changelog](https://keepachangelog.com).
 
+## [1.3.0] - 2026-12-07
+
+### Changed
+
+- Ready for game update 0.4.8 (also runs on 0.4.7).
+- Texts follow the game language: German, French, Spanish, Italian, Portuguese, Japanese and Chinese.
+
 ## [1.2.2] - 2026-10-18
 
 ### Fixed
