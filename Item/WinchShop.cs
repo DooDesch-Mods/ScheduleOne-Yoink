@@ -38,9 +38,9 @@ namespace Yoink.Item
                 float price = Config.Preferences.ShopPrice;
                 int shops = 0;
 
-                // By name first: the hardware store is where a winch belongs, and naming it beats guessing which
-                // vanilla item shares its shelves.
-                shops += AddToNamed(wrapped, price, "Hardware Store", "Hardware", "hardware");
+                // By name first: every shop with "hardware" in its name (Dan's Hardware, Handy Hank's Hardware) is
+                // where a winch belongs, and matching the name beats guessing which vanilla item shares its shelves.
+                shops += AddToMatching(wrapped, price, "hardware");
 
                 // Otherwise fall in next to a tool that is already sold somewhere.
                 if (shops == 0) shops = AddNextTo(wrapped, new[] { "trashgrabber", "trimmers", "wateringcan", "trashbag" }, price);
@@ -63,20 +63,30 @@ namespace Yoink.Item
             }
         }
 
-        private static int AddToNamed(S1API.Items.ItemDefinition item, float price, params string[] names)
+        /// <summary>Lists the item in every shop whose name contains <paramref name="part"/>; a shelf that already has it counts.</summary>
+        private static int AddToMatching(S1API.Items.ItemDefinition item, float price, string part)
         {
             int taken = 0;
-            for (int i = 0; i < names.Length; i++)
+            try
             {
-                try
+                var all = S1API.Shops.ShopManager.GetAllShops();
+                if (all == null) return 0;
+
+                foreach (var shop in all)
                 {
-                    var shop = S1API.Shops.ShopManager.GetShopByName(names[i]);
                     if (shop == null) continue;
-                    if (shop.AddItem(item, price)) taken++;
-                    break;
+                    string name = shop.Name ?? string.Empty;
+                    if (name.IndexOf(part, StringComparison.OrdinalIgnoreCase) < 0) continue;
+
+                    if (shop.HasItem(item.ID) || shop.AddItem(item, price))
+                    {
+                        taken++;
+                        Core.Log.Msg("[Shop] winch is on the shelf of '" + name + "'.");
+                    }
+                    else Core.Log.Warning("[Shop] '" + name + "' refused the winch.");
                 }
-                catch { }
             }
+            catch (Exception e) { Core.Log.Warning("[Shop] listing by shop name failed: " + e.Message); }
             return taken;
         }
 
@@ -91,11 +101,19 @@ namespace Yoink.Item
 
                     int taken = 0;
                     foreach (var shop in shops)
-                        if (shop != null && shop.AddItem(item, price)) taken++;
+                    {
+                        if (shop == null) continue;
+                        if (shop.HasItem(item.ID) || shop.AddItem(item, price))
+                        {
+                            taken++;
+                            Core.Log.Msg("[Shop] winch is on the shelf of '" + shop.Name + "' (next to '" + anchors[i] + "').");
+                        }
+                        else Core.Log.Warning("[Shop] '" + shop.Name + "' refused the winch.");
+                    }
 
                     if (taken > 0) return taken;
                 }
-                catch { }
+                catch (Exception e) { Core.Log.Warning("[Shop] listing next to '" + anchors[i] + "' failed: " + e.Message); }
             }
             return 0;
         }
@@ -128,6 +146,30 @@ namespace Yoink.Item
             catch (Exception e) { Core.Log.Warning("[Shop] legacy wrapper failed: " + e.Message); }
 
             return S1API.Items.ItemManager.GetDefinition(WinchItem.Id);
+        }
+
+        /// <summary>One line per shop in the scene, marking the ones that have the winch on their shelf. Console only.</summary>
+        internal static string Describe()
+        {
+            try
+            {
+                var all = S1API.Shops.ShopManager.GetAllShops();
+                if (all == null || all.Length == 0) return "no shops in the scene.";
+
+                var sb = new System.Text.StringBuilder();
+                int stocked = 0;
+                sb.Append(all.Length).Append(" shop(s):");
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] == null) continue;
+                    bool has = all[i].HasItem(WinchItem.Id);
+                    if (has) stocked++;
+                    sb.Append("\n  ").Append(has ? "[winch] " : "[      ] ").Append(all[i].Name).Append(" (").Append(all[i].GetItemIds().Length).Append(" items)");
+                }
+                sb.Append("\nwinch on ").Append(stocked).Append(" shelf/shelves.");
+                return sb.ToString();
+            }
+            catch (Exception e) { return "could not list shops: " + e.Message; }
         }
 
         private static bool _namesLogged;

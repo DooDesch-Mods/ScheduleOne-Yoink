@@ -674,7 +674,10 @@ namespace Yoink.Winch
                     float d = Vector3.Distance(me, v.transform.position);
                     string name = string.IsNullOrEmpty(v.VehicleName) ? v.gameObject.name : v.VehicleName;
 
+                    Vector3 vp = v.transform.position;
                     string row = d.ToString("F0", inv) + "m " + name
+                               + " @" + vp.x.ToString("F1", inv) + "," + vp.y.ToString("F1", inv) + "," + vp.z.ToString("F1", inv)
+                               + " nid=" + YoinkNet.ObjectIdOf(v)
                                + (v.Rb != null && v.Rb.isKinematic ? " KINEMATIC" : " dynamic")
                                + (v.isParked ? " parked" : "")
                                + (v.IsPlayerOwned ? " mine" : "")
