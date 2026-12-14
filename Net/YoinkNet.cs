@@ -99,6 +99,57 @@ namespace Yoink.Net
             get { var nm = Nm; try { return nm != null && nm.IsServer; } catch { return false; } }
         }
 
+        /// <summary>
+        /// The FishNet ObjectId of a spawned behaviour, or -1 when it is not spawned on the network.
+        ///
+        /// A vehicle's own GUID cannot name it across machines: LandVehicle.Start draws a random GUID on every
+        /// machine and only registers one that a save loads in, so the host and a client never share one. The
+        /// ObjectId is what both machines agree on for the rest of the session. It is only ever sent to a peer of
+        /// the same session, a few seconds before it is used, and never stored.
+        /// </summary>
+        internal static int ObjectIdOf(Il2CppFishNet.Object.NetworkBehaviour behaviour)
+        {
+            try
+            {
+                var nob = behaviour != null ? behaviour.NetworkObject : null;
+                return nob != null && nob.IsSpawned ? nob.ObjectId : -1;
+            }
+            catch (Exception e)
+            {
+                Core.Log.Warning("[Net] could not read the network id: " + e.Message);
+                return -1;
+            }
+        }
+
+        /// <summary>The spawned component with this ObjectId on this machine, or null (and a log line saying why).</summary>
+        internal static T FindSpawned<T>(int objectId) where T : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+        {
+            var nm = Nm;
+            if (nm == null) { Core.Log.Warning("[Net] no network manager - cannot look up object " + objectId + "."); return null; }
+
+            try
+            {
+                Il2CppFishNet.Object.NetworkObject nob = null;
+                bool found = nm.IsServer
+                    ? nm.ServerManager.Objects.Spawned.TryGetValue(objectId, out nob)
+                    : nm.ClientManager.Objects.Spawned.TryGetValue(objectId, out nob);
+                if (!found || nob == null)
+                {
+                    Core.Log.Warning("[Net] object " + objectId + " is not spawned on this machine.");
+                    return null;
+                }
+
+                T component = nob.GetComponent<T>();
+                if (component == null) Core.Log.Warning("[Net] object " + objectId + " has no " + typeof(T).Name + ".");
+                return component;
+            }
+            catch (Exception e)
+            {
+                Core.Log.Warning("[Net] look-up of object " + objectId + " failed: " + e.Message);
+                return null;
+            }
+        }
+
         private static GameQuestManager Qm
         {
             get { try { return GameQuestManager.Instance; } catch { return null; } }

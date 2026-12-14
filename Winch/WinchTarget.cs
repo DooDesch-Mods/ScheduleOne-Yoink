@@ -3,6 +3,7 @@ using System.Globalization;
 using Il2CppScheduleOne.Vehicles;   // LandVehicle
 using Il2CppScheduleOne.Dragging;   // Draggable
 using Il2CppScheduleOne.NPCs;       // NPC
+using Yoink.Net;                    // YoinkNet
 
 namespace Yoink.Winch
 {
@@ -334,7 +335,12 @@ namespace Yoink.Winch
         {
             try
             {
-                if (t.Vehicle != null) return "V:" + t.Vehicle.GUID.ToString();
+                if (t.Vehicle != null)
+                {
+                    int objectId = YoinkNet.ObjectIdOf(t.Vehicle);
+                    if (objectId < 0) { Core.Log.Warning("[Net] " + t.Label + " is not a spawned network object - it is pulled on this machine only."); return null; }
+                    return "V:" + objectId.ToString(CultureInfo.InvariantCulture);
+                }
                 if (t.Draggable != null) return "D:" + t.Draggable.GUID.ToString();
                 if (t.Npc != null) return "N:" + t.Npc.GUID.ToString() + ":" + t.LimbIndex.ToString(CultureInfo.InvariantCulture);
             }

@@ -61,6 +61,7 @@ namespace Yoink.Net
                 {
                     Entry e = Resolve(m.TargetId, m.Anchor);
                     if (e == null) { Core.Log.Warning("[Net] host cannot resolve pull target '" + m.TargetId + "'."); return; }
+                    Core.Log.Msg("[Net] host resolved pull target '" + m.TargetId + "'.");
 
                     e.PivotLocal = m.PivotLocal;
                     e.Anchor = m.Anchor;
@@ -162,8 +163,8 @@ namespace Yoink.Net
         }
 
         /// <summary>
-        /// Turns a wire id back into something with a rigidbody. Only GUID-registered objects travel: vehicles
-        /// and the game's draggables. Everything else is scenery physics that exists per-machine anyway, which is
+        /// Turns a wire id back into something with a rigidbody. Only objects every machine can name travel:
+        /// vehicles (by FishNet ObjectId), the game's draggables and people (by GUID). Everything else is scenery physics that exists per-machine anyway, which is
         /// why the design pulls those locally and never sends them.
         /// </summary>
         private static Entry Resolve(string id, Vector3? pullAnchor = null)
@@ -175,8 +176,17 @@ namespace Yoink.Net
                 string guid = id.Substring(2);
                 if (id[0] == 'V')
                 {
-                    LandVehicle v = Il2Cpp.GUIDManager.GetObject<LandVehicle>(new Il2CppSystem.Guid(guid));
-                    if (v == null || v.Rb == null) return null;
+                    // A vehicle travels by FishNet ObjectId, not GUID - see YoinkNet.ObjectIdOf.
+                    int objectId;
+                    if (!int.TryParse(guid, NumberStyles.Integer, CultureInfo.InvariantCulture, out objectId))
+                    {
+                        Core.Log.Warning("[Net] '" + id + "' is not a vehicle id this version understands (sent by a different Yoink version?).");
+                        return null;
+                    }
+
+                    LandVehicle v = YoinkNet.FindSpawned<LandVehicle>(objectId);
+                    if (v == null) return null;
+                    if (v.Rb == null) { Core.Log.Warning("[Net] vehicle " + objectId + " has no rigidbody."); return null; }
                     return new Entry { Id = id, Rb = v.Rb, Root = v.transform, Vehicle = v };
                 }
                 if (id[0] == 'D')

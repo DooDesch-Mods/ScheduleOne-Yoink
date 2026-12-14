@@ -32,7 +32,7 @@ namespace Yoink.Debugging
         internal const string Usage =
             "yoink help, yoink hook, yoink nearest 8, yoink person 8, yoink probe, yoink pull 3, yoink stop, " +
             "yoink drop, yoink info, yoink give, yoink equip, yoink force 12000, yoink set pull 12000, " +
-            "yoink set vmax 1.5, yoink set knock 60, yoink test 8, " +
+            "yoink set vmax 1.5, yoink set knock 60, yoink test 8, yoink shops, " +
             "yoink vm show, yoink vm move 0 0 -0.02, yoink vm turn 0 15 0";
 
         private static readonly List<string> _pending = new List<string>();
@@ -88,6 +88,7 @@ namespace Yoink.Debugging
                         Say("force <newtons> - change pull force at runtime");
                         Say("set <key> <val> - pull | vmax | range | break | stop");
                         Say("test [distance] - spawn a test vehicle N metres ahead");
+                        Say("shops           - every shop, and whether the winch is on its shelf");
                         Say("vm show           - where the held winch sits");
                         Say("vm move x y z     - nudge it (metres), vm turn x y z - rotate it");
                         Say("cam             - cameras, layers and where the rope is anchored");
@@ -324,6 +325,10 @@ namespace Yoink.Debugging
                         Say(ViewmodelState());
                         break;
                     }
+
+                    case "shops":
+                        foreach (string line in Yoink.Item.WinchShop.Describe().Split('\n')) Say(line);
+                        break;
 
                     case "test":
                     {
