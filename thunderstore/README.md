@@ -12,7 +12,7 @@
 ![Status](https://img.shields.io/badge/status-working-brightgreen)
 [![Discord](https://mods.doodesch.de/img/badge.svg)](https://mods.doodesch.de) [![Polyfill](https://polyfill.doomods.com/badge/yoink.svg)](https://polyfill.doomods.com/mod/yoink)
 
-[![MLVScan Yoink.dll](https://mlvscan.com/attestations/att_06_pPA-4mV3yOLqe908aTfM7/badge.svg)](https://mlvscan.com/attestations/att_06_pPA-4mV3yOLqe908aTfM7)
+[![MLVScan Yoink.dll](https://mlvscan.com/attestations/att_Cpo7stvFwm2PxOpOSpVbyjML/badge.svg)](https://mlvscan.com/attestations/att_Cpo7stvFwm2PxOpOSpVbyjML)
 
 ![Yoink in action: a car hauled in on the winch cable](https://raw.githubusercontent.com/DooDesch-Mods/ScheduleOne-Yoink/main/media/yoink.gif)
 
