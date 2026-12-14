@@ -2,6 +2,12 @@
 
 All notable changes to Yoink are documented here. Format based on [Keep a Changelog](https://keepachangelog.com).
 
+## [1.3.1] - 2026-12-14
+
+### Fixed
+- Co-op: the host now finds and pulls a car a client hooks with the winch, both fresh cars and cars from the save.
+- The winch is listed in every hardware store, and the log names each shop that sells it.
+
 ## [1.3.0] - 2026-12-07
 
 ### Changed
