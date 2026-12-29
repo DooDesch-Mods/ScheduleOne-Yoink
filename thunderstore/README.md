@@ -2,6 +2,8 @@
 
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/yoink](https://support.doodesch.de/yoink).
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2377) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Yoink/releases/latest).
+
 > A hand winch for Schedule I. Aim at anything with a rigidbody, fire the hook, and reel it in. Built for the
 > case the game has no answer to: a van wedged between two walls, dropped through the world geometry, or
 > parked somewhere it can never drive out of.

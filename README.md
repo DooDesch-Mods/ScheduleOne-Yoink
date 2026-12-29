@@ -4,6 +4,8 @@
 
 **Download:** [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2377) · [Thunderstore](https://thunderstore.io/c/schedule-i/p/DooDesch/Yoink/) · [GitHub Releases](https://github.com/DooDesch-Mods/ScheduleOne-Yoink/releases)
 
+> 🕕 **Updates on Thunderstore:** To avoid flooding Thunderstore with small releases, I upload there at most once a day, so it can be a bit behind. If you want the newest version right away, get it from [Nexus Mods](https://www.nexusmods.com/schedule1/mods/2377) or [GitHub](https://github.com/DooDesch-Mods/ScheduleOne-Yoink/releases/latest).
+
 📖 **Documentation:** [docs.doodesch.de/mods/yoink/](https://docs.doodesch.de/mods/yoink/)
 
 > A hand winch for Schedule I. Aim at anything with a rigidbody, fire the hook, and reel it in. Built for the
